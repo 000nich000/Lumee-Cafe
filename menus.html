@@ -50,54 +50,84 @@
     </div>
   </main>
 
-  <section class="split-menu">
-    <div class="left-banner">
-      <img src="images/menubanner1.png" alt="Muffin Feature">
+<section class="interactive-menu">
+    <div class="category-sidebar">
+      <button class="cat-btn active" onclick="changeMenu('drinks', this)">DRINK</button>
+      <button class="cat-btn" onclick="changeMenu('eclair', this)">Eclair</button>
+      <button class="cat-btn" onclick="changeMenu('muffins', this)">Muffins</button>
+      <button class="cat-btn" onclick="changeMenu('brunch', this)">Brunch</button>
     </div>
 
-    <div class="right-grid">
-      <div class="gallery">
-        <a target="_blank" href="images/tiramisumadaline.png">
-          <img src="images/tiramisumadaline.png" alt="Tiramisu madaline">
-        </a>
-        <div class="tiramisu madaline">Tiramisu Madaline</div>
-      </div>
-
-      <div class="gallery">
-        <a target="_blank" href="images/applemuffin.png">
-          <img src="images/applemuffin.png" alt="apple caramel">
-        </a>
-        <div class="description">Apple, salted Caramel & Mascaarpone </div>
-      </div>
-
-      <div class="gallery">
-        <a target="_blank" href="images/matchaeclair.png">
-          <img src="images/matchaeclair.png" alt="Matcha Eclair">
-        </a>
-        <div class="description">Matcha Eclair</div>
-      </div>
-
-      <div class="gallery">
-        <a target="_blank" href="images/orangemufin.png">
-          <img src="images/orangemufin.png" alt="Item 4">
-        </a>
-        <div class="description">Orange Yogurt Muffin</div>
-      </div>
+    <div class="menu-grid" id="menu-display">
     </div>
   </section>
 
   <footer>
-      <div class="footer-content">
-         <a href="index.html" class="footer-logo">LUMEE</a>
-         <p class="footer-tagline">Artisanal Coffee & French Patisserie</p>
-         <ul class="footer-links">
-            <li><a href="about us.html">About Us</a></li>
-            <li><a href="menus.html">Menus</a></li>
-            <li><a href="locations.html">Locations</a></li>
-            <li><a href="https://www.instagram.com/lumee.patisserie/?hl=en" target="_blank">Instagram</a></li>
-         </ul>
-         <p class="footer-copy">&copy; 2026 Lumee Cafe. All rights reserved.</p>
-      </div>
-   </footer>
-   
+    <div class="footer-content">
+      <a href="index.html" class="footer-logo">LUMEE</a>
+      <p class="footer-tagline">Artisanal Coffee & French Patisserie</p>
+      <ul class="footer-links">
+        <li><a href="about us.html">About Us</a></li>
+        <li><a href="menus.html">Menus</a></li>
+        <li><a href="locations.html">Locations</a></li>
+        <li><a href="https://www.instagram.com/lumee.patisserie/?hl=en" target="_blank">Instagram</a></li>
+      </ul>
+      <p class="footer-copy">&copy; 2026 Lumee Cafe. All rights reserved.</p>
+    </div>
+  </footer>
+
+
+  <script>
+    const menuData = {
+      drinks: [
+        { name: "Coffee Lemonade", img: "images/Coffeelemonade.png" },
+        { name: "Mont black", img: "images/montblanc.png" },
+        { name: "Osaka Sunset", img: "images/osakasunset.png" },
+        { name: "Coconut Matcha Cloud", img: "images/coconutmatchacloud.png" }
+      ],
+      eclair: [
+        { name: "Matcha Eclair", img: "images/matchaeclair.png" },
+        { name: "Tiramisu Madeline", img: "images/tiramisumadaline.png" },
+        { name: "Tiramisu Oreo", img: "images/tiramisuoreo.png" },
+        { name: "tiramisu strawberry", img: "images/tiramisustrawberry.png" }
+      ],
+      muffins: [
+        { name: "Banana Muffin", img: "images/bananamuffin.png" },
+        { name: "Orange Yogurt Muffin", img: "images/orangemufin.png" },
+        { name: "Apple, Salted Caramel & Mascarpone", img: "images/applemuffin.png" },
+        { name: "Rasberry Pistachio", img: "images/rasberrypistachio.png" }
+      ],
+      brunch: [
+        { name: "Shaksuka", img: "images/shakshuka.png" },
+        { name: "Egg Benedict", img: "images/eggbenedict.png" },
+        { name: "Tunacado Sandwich", img: "images/tunacadosandwich.png" },
+        { name: "King Prawn Aglio e Olio", img: "images/kingprawnaglio.png" }
+      ]
+    };
+
+    function changeMenu(category, clickedButton) {
+      const display = document.getElementById("menu-display");
+      const items = menuData[category];
+
+      display.innerHTML = items.map(item => `
+        <div class="menu-card">
+          <a target="_blank" href="${item.img}">
+            <img src="${item.img}" alt="${item.name}">
+          </a>
+          <p>${item.name}</p>
+        </div>
+      `).join("");
+
+      if (clickedButton) {
+        document.querySelectorAll(".cat-btn").forEach(btn => btn.classList.remove("active"));
+        clickedButton.classList.add("active");
+      }
+    }
+
+    window.onload = () => {
+      changeMenu('drinks');
+    };
+  </script>
+
+</body>
 </html>

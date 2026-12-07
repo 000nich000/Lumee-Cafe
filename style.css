@@ -95,7 +95,6 @@ li a{
       object-fit: cover;
 }
 
-
 .menu-container {
   display: flex;
   justify-content: space-around;
@@ -127,24 +126,49 @@ li a{
   color: #333;
 }
 
-.split-menu {
+.interactive-menu {
+  background-color: darkolivegreen;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 80px;
-  padding: 20px 60px 60px 30px;
+  padding: 50px 60px;
   width: 100%;
 }
 
-.left-banner img {
-  width: 320px;
-  height: 600px;
-  object-fit: cover;
-  object-position: left;
-  border: 3px solid #5b7844;
-  display: block;
+.category-sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 280px;
+  border: 3px solid wheat;
+  background-color: #465926;
+  flex-shrink: 0;
 }
 
-.right-grid {
+.cat-btn {
+  background-color: transparent;
+  color: whitesmoke;
+  border: none;
+  border-bottom: 2px solid rgba(245, 222, 179, 0.4);
+  padding: 25px 20px;
+  font-family: 'playfair display', serif;
+  font-size: 26px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.cat-btn:last-child {
+  border-bottom: none;
+}
+
+.cat-btn:hover,
+.cat-btn.active {
+  background-color: wheat;
+  color: darkolivegreen;
+}
+
+.menu-grid {
   flex: 1;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -152,27 +176,36 @@ li a{
   justify-items: center;
 }
 
-.right-grid .gallery {
+.menu-card {
   width: 260px;
   border: 3px solid #5b7844;
   background-color: wheat;
   text-align: center;
-  margin: 0;
+  animation: fadeIn 0.35s ease;
 }
 
-.right-grid .gallery img {
+.menu-card:hover {
+  border-color: palegreen;
+}
+
+.menu-card img {
   width: 100%;
   height: 240px;
   object-fit: cover;
   display: block;
 }
 
-.right-grid .description {
+.menu-card p {
   padding: 8px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: bold;
   border-top: 1px solid #5b7844;
   color: #333;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .menu-container .description {
